@@ -6,34 +6,41 @@ dotenv.config();
 const app = express();
 const port = process.env.PORT || 3000;
 
-const students_data = [
+const booksData = [
   {
     "id": 1,
-    "name": "Aditya",
-    "age": 19,
+    "name": "Harry Potter",
+    "available": false,
   },
   {
     "id": 2,
-    "name": "Bhumi",
-    "age": 19,
+    "name": "Avengers",
+    "available": true,
   },
   {
     "id": 3,
-    "name": "Deeksha",
-    "age": 19,
+    "name": "Spiderman",
+    "available": true,
   },
   {
     "id": 4,
-    "name": "Chinn",
-    "age": 19,
+    "name": "Last of us",
+    "available": false,
+  },
+  {
+    "id": 5,
+    "name": "Wolverine",
+    "available": true,
   },
 ]
 
 app.use(express.json());
 
+const libraryName = process.env.LIBRARY_NAME || "Community Library";
+
 app.get('/', (req, res) => {
   res.json({
-    message: "Welcome to the server",
+    message: `Welcome to the ${libraryName}`,
   });
 });
 
@@ -41,14 +48,13 @@ app.get('/about', (req, res) => {
   res.send("This is a practice backend server.");
 });
 
-app.get('/students', (req, res) => {
-  res.json(students_data)
-});
+app.get('/books', (req, res) => {
+  res.json(booksData);
+})
 
-app.post('/students', (req, res) => {
-  const new_student = req.body;
-  students_data.push(new_student);
-  console.log("New Student added");  
+app.get('/books/available', (req, res) => {
+  const availBooks = booksData.filter((book) => book.available === true);
+  res.json(availBooks);
 })
 
 app.listen(port, () => {
