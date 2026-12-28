@@ -33,6 +33,7 @@ const orderSchema = new mongoose.Schema({
     type: String,
     required: true,
     match: /^\+[1-9]\d{1,14}$/,
+    user: true,
   },
   cart: [
     {
@@ -47,6 +48,11 @@ const orderSchema = new mongoose.Schema({
         min: 1,
         default: 1,
       },
+      price: {
+        type: Number,
+        required: true,
+        min: 0,
+      },
     },
   ],
   totalPrice: {
@@ -54,6 +60,12 @@ const orderSchema = new mongoose.Schema({
     required: true,
     min: 0,
   },
+  orderStatus: {
+    type: String,
+    enum: ["delivered", "cancelled", "pending", "shipped"],
+    required: true,
+    default: "pending",
+  }
 }, {timestamps: true});
 
 export const Order = mongoose.model("Order", orderSchema);

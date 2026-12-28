@@ -22,28 +22,26 @@ const addressSchema = new mongoose.Schema({
 const userSchema = new mongoose.Schema({
   name: {
     type: String,
-    reguired: true,
+    required: true,
     trim: true,
   },
   email: {
     type: String,
-    reguired: true,
+    required: true,
     unique: true,
     trim: true,
     lowercase: true,
   },
   password: {
     type: String,
-    unique: true,
     required: true,
     select: false,
   },
-  phoneNumber: {
+  phone: {
     type: String,
-    reguired: true,
+    required: true,
+    match: /^\+[1-9]\d{1,14}$/,
     unique: true,
-    minLength: 10,
-    maxLength: 10,
   },
   address: [addressSchema],
   wishlist: [
